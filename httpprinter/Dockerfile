@@ -11,5 +11,5 @@ COPY --from=builder /go/bin/httpprinter /bin/httpprinter
 RUN set -ex \
     && apt-get update -y \
     && apt-get install --no-install-recommends -y bash curl ca-certificates wget \
-    && rm -rf /var/cache/* /var/log/* /var/lib/dpkg/* /var/lib/apt/*
+    && rm -rf /var/cache/* /var/log/* /var/lib/dpkg/* /var/lib/apt/lists/*
 ENTRYPOINT [ "/bin/httpprinter" ]
