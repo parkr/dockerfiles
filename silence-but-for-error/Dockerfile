@@ -7,5 +7,5 @@ COPY --from=builder /go/bin/silence-but-for-error /bin/silence-but-for-error
 RUN set -ex \
     && apt-get update -y \
     && apt-get install --no-install-recommends -y bash curl ca-certificates wget \
-    && rm -rf /var/cache/* /var/log/* /var/lib/dpkg/* /var/lib/apt/*
+    && rm -rf /var/cache/* /var/log/* /var/lib/dpkg/* /var/lib/apt/lists/*
 ENTRYPOINT [ "/bin/silence-but-for-error" ]
